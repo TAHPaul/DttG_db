@@ -86,6 +86,7 @@ A template showing all available variables is in `.env.example`.
 | Variable | Purpose |
 |---|---|
 | `DJANGO_FRAME_ANCESTORS` | Comma-separated list of external origins permitted to embed this site in an iframe (e.g. `https://jhna.org,https://www.jhna.org`). Leave unset to keep default iframe protection. |
+| `DJANGO_SECURE_SSL_REDIRECT` | Defaults to `True` in production (`DEBUG=False`): every plain-HTTP request is redirected to HTTPS. Only set this to `False` if the site sits behind a reverse proxy that already forces HTTPS and you see a redirect loop. |
 
 ### Generating a secret key
 
@@ -98,7 +99,7 @@ python -c "from django.core.management.utils import get_random_secret_key; print
 ### How to set variables — by server type
 
 **Option A: `.env` file (simplest)**  
-Copy `.env.example` to `.env` in the project root and fill in the values. Django will load it automatically when `.venv/` is present (which is always the case on the server).
+Copy `.env.example` to `.env` in the project root and fill in the values. Django loads it automatically whenever a `.env` file exists in the project root. Keep this file readable only by the account that runs the site — it holds the secret key.
 
 ```bash
 cp .env.example .env
@@ -200,7 +201,12 @@ After configuring environment variables, run this to verify the deployment confi
 python manage.py check --deploy
 ```
 
-Fix any warnings before going live.
+With `DJANGO_DEBUG=False` set, the app automatically enables secure-only session and CSRF cookies and HTTP→HTTPS redirection, so most security warnings clear on their own. Two warnings are expected and safe to ignore in this deployment:
+
+- **`security.W002` (X-Frame-Options)** — intentional. When `DJANGO_FRAME_ANCESTORS` is set, the app deliberately replaces the `X-Frame-Options` header with a `Content-Security-Policy: frame-ancestors` header so the site can be embedded by approved external sites (e.g. JHNA). If you do **not** need iframe embedding, leave `DJANGO_FRAME_ANCESTORS` unset and this warning disappears.
+- **`security.W004` (HSTS)** — optional hardening. HSTS is left off by default because enabling it carelessly is hard to undo. If you are confident the site (and all subdomains, if applicable) will only ever be served over HTTPS, you may set `SECURE_HSTS_SECONDS` in `settings.py`. Read the Django docs on HSTS first.
+
+Investigate any *other* warning before going live.
 
 ---
 
@@ -335,7 +341,7 @@ DttG_db/
 ├── docs/               Documentation (PDF user guide, submission template, this file)
 ├── dttg_new/           Django project settings, URLs, WSGI entry point
 ├── media/              Uploaded images — not in git, back up separately
-├── scripts/            Legacy CSV data-loading scripts (one-off initial import use)
+├── scripts/            CSV loader modules used by the `update_db` command (and for initial import)
 ├── .env.example        Template for production environment variables
 ├── db.sqlite3          SQLite database — not in git, back up separately
 ├── manage.py           Django management script

@@ -62,6 +62,23 @@ CSRF_TRUSTED_ORIGINS = [o.strip() for o in _csrf_origins.split(',') if o.strip()
 _frame_ancestors = os.environ.get('DJANGO_FRAME_ANCESTORS', '')
 FRAME_ANCESTORS = [o.strip() for o in _frame_ancestors.split(',') if o.strip()]
 
+# ---------------------------------------------------------------------------
+# Production-only security hardening.
+# Gated on `not DEBUG` so local development over plain HTTP is unaffected.
+# The live site is served exclusively over HTTPS, so secure-only cookies and
+# an HTTP->HTTPS redirect are safe (and recommended) there.
+# ---------------------------------------------------------------------------
+if not DEBUG:
+    # Only send the session and CSRF cookies over HTTPS.
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    # Redirect any plain-HTTP request to HTTPS. If the site runs behind a
+    # reverse proxy that terminates TLS and this causes a redirect loop, set
+    # DJANGO_SECURE_SSL_REDIRECT=False and let the proxy handle the redirect.
+    SECURE_SSL_REDIRECT = (
+        os.environ.get('DJANGO_SECURE_SSL_REDIRECT', 'True') == 'True'
+    )
+
 
 # Application definition
 
