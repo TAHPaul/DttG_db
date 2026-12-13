@@ -90,7 +90,7 @@ A template showing all available variables is in `.env.example`.
 
 ### Generating a secret key
 
-Run this once on the server and save the output as `DJANGO_SECRET_KEY`:
+The key built into `settings.py` is public (it is in this repository) and is only a fallback for local development; since December 2026 the app refuses to start with it unless `DJANGO_DEBUG=True` is set, and debug is off by default. Run this once on the server and save the output as `DJANGO_SECRET_KEY`:
 
 ```bash
 python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"

@@ -100,6 +100,10 @@ venv\Scripts\activate      # on Windows
 # Install dependencies
 pip install -r requirements.txt
 
+# Local development: switch debug on (it is off by default, and without it the app
+# refuses to start until DJANGO_SECRET_KEY is set)
+export DJANGO_DEBUG=True        # Windows PowerShell: $env:DJANGO_DEBUG="True"
+
 # Run migrations
 python manage.py migrate
 

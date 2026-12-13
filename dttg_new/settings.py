@@ -26,13 +26,17 @@ load_dotenv(BASE_DIR / '.env')
 # Environment-driven configuration
 # Override any of these by setting the corresponding env var, e.g. in a .env
 # file loaded by your process manager, or via the server environment.
-# Local development works without any env vars set (safe defaults below).
+# Nothing is set: the app refuses to start. That is deliberate (fail closed).
+# Local development: set DJANGO_DEBUG=True; the built-in key below is then used.
 # ---------------------------------------------------------------------------
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
+# Debug is OFF unless DJANGO_DEBUG=True is set explicitly.
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
 
 # SECURITY WARNING: keep the secret key used in production secret!
+# The default below is PUBLIC (it is in this repository) and is for local
+# development only. A server must set its own DJANGO_SECRET_KEY.
 _secret_key_default = 'django-insecure-REDACTED-see-env-file'
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', _secret_key_default)
 if not DEBUG and SECRET_KEY == _secret_key_default:
