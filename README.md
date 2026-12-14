@@ -51,9 +51,7 @@ We welcome collaboration with researchers and institutions holding information o
 To contribute:  
 1. Download the [Excel input template](./docs/DttG_Submission_Template.xlsx).  
 2. Fill in the **Artworks** and **Data** sheets (use the **Colours** and **Reliability rating** tabs for guidance).  
-3. Submit completed sheets to:  
-   - hall-aquitania@rkd.nl  
-   - dttg@rkd.nl  
+3. Submit completed sheets to the DttG team at the RKD.  
 
 The DttG team reviews submissions quarterly, ensuring consistency and completeness before integrating new records.  
 

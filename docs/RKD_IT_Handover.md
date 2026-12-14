@@ -369,4 +369,4 @@ Same as CSRF issue above — check `DJANGO_CSRF_TRUSTED_ORIGINS`.
 
 ---
 
-*For application-level questions, contact paul.vanlaar@rkd.nl or hall-aquitania@rkd.nl.*
+*For application-level questions, contact the DttG team at the RKD.*
