@@ -3,7 +3,7 @@
 **System:** Down to the Ground (DttG) Database  
 **Live URL:** https://downtotheground.rkdstudies.nl  
 **GitHub:** https://github.com/TAHPaul/DttG_db  
-**Contact:** hall-aquitania@rkd.nl / dttg@rkd.nl  
+**Contact:** the DttG team at the RKD  
 
 ---
 
